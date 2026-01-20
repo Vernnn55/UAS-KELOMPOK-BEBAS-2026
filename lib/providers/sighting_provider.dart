@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../models/sighting.dart';
 import '../data/local/sighting_dao.dart';

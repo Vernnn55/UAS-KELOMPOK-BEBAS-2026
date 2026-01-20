@@ -120,11 +120,12 @@ class _AlertInput {
   final String description;
   final int severity;
   final File? photoFile;
-  _AlertInput(this.type, this.location, this.description, this.severity, this.photoFile);
+  _AlertInput(this.type, this.location, this.description, this.severity,
+      this.photoFile);
 }
 
 class _AddAlertDialog extends StatefulWidget {
-  const _AddAlertDialog({super.key});
+  const _AddAlertDialog();
 
   @override
   State<_AddAlertDialog> createState() => _AddAlertDialogState();
@@ -140,7 +141,8 @@ class _AddAlertDialogState extends State<_AddAlertDialog> {
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
-    final img = await picker.pickImage(source: ImageSource.gallery, imageQuality: 70);
+    final img =
+        await picker.pickImage(source: ImageSource.gallery, imageQuality: 70);
     if (img != null) {
       setState(() => _pickedImage = img);
     }
@@ -181,13 +183,15 @@ class _AddAlertDialogState extends State<_AddAlertDialog> {
               ),
               TextFormField(
                 controller: _location,
-                decoration: const InputDecoration(labelText: 'Lokasi (pantai/laut)'),
+                decoration:
+                    const InputDecoration(labelText: 'Lokasi (pantai/laut)'),
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,
               ),
               TextFormField(
                 controller: _description,
-                decoration: const InputDecoration(labelText: 'Deskripsi kejadian'),
+                decoration:
+                    const InputDecoration(labelText: 'Deskripsi kejadian'),
                 maxLines: 3,
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Wajib diisi' : null,

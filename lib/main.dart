@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:firebase_core/firebase_core.dart'; 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart'; // ✅ TAMBAH
 
 import 'providers/theme_provider.dart';
 import 'providers/sighting_provider.dart';
@@ -10,7 +11,12 @@ import 'pages/root_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // ✅ Firebase
   await Firebase.initializeApp();
+
+  // ✅ AdMob (WAJIB)
+  await MobileAds.instance.initialize();
 
   runApp(const LifeBelowWaterApp());
 }
@@ -45,12 +51,10 @@ class LifeBelowWaterApp extends StatelessWidget {
             theme: ThemeData(
               useMaterial3: true,
               colorScheme: lightScheme,
-              brightness: Brightness.light,
             ),
             darkTheme: ThemeData(
               useMaterial3: true,
               colorScheme: darkScheme,
-              brightness: Brightness.dark,
             ),
             home: const RootGate(),
           );

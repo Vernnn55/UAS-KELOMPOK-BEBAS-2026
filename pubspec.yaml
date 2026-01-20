@@ -1,4 +1,3 @@
-
 name: life_below_water_plus
 description: Flutter demo with sqflite, StreamBuilder, shared_preferences, http+JSON + onboarding + auth + bottom navigation.
 publish_to: 'none'
@@ -10,20 +9,23 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   provider: ^6.1.2
   http: ^1.2.2
   shared_preferences: ^2.3.2
   sqflite: ^2.3.3+1
   path: ^1.9.0
   path_provider: ^2.1.4
+
   firebase_core: ^3.3.0
   firebase_auth: ^5.1.0
   cloud_firestore: ^5.6.12
   firebase_storage: ^12.0.0
+
   image_picker: ^1.0.7
   material_design_icons_flutter: ^7.0.7296
 
-
+  google_mobile_ads: ^5.0.0   # ✅ BENAR (SEJAJAR)
 
 dev_dependencies:
   flutter_test:
@@ -35,4 +37,3 @@ flutter:
     - assets/data/species.json
     - assets/data/threats.json
     - assets/data/actions.json
-
